@@ -312,7 +312,7 @@ enum PreparationStep: UInt8 {
                 // vault and absolute deadline. Never retry an auth rejection.
                 guard savedPairing, !preparingImage, retrySnapshot == nil,
                       lastCheck == .firstFrame, lastFailure == .secureConnectionFailed,
-                      !backgrounded, localConnection.status == .connected else {
+                      !backgrounded else {
                     throw GlideReconnectError.unavailable
                 }
                 if !closing {
@@ -341,7 +341,6 @@ enum PreparationStep: UInt8 {
         outcome = .timeout
         if !requested {
             if probe.denied { throw blocked(.localNetworkDenied) }
-            if localConnection.status != .connected { throw blocked(.vpnDisconnected) }
             if verifiedAttempt { throw blocked(.verificationFailed) }
             throw blocked(discoveryActive ? .noResponse : .browserStopped)
         }

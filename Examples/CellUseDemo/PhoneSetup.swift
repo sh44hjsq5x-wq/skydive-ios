@@ -261,7 +261,7 @@ struct PhoneSetup: View {
             guard stage == .welcome else { return }
             guard !modeDisabled else { return }
             if model.phoneReady { journey.record(.step(.ready)); stage = .ready }
-            else if model.localConnection.status == .connected && model.initialized && !model.hasSession {
+            else if model.initialized && !model.hasSession {
                 if model.devices.isEmpty { showUnpairedSetup() }
                 else if model.devices.count > 1 || (UserDefaults.standard.string(forKey:"glide.lastPhone").map { saved in
                     !model.devices.contains { $0.id.rawValue == saved }
@@ -682,7 +682,7 @@ struct PhoneSetup: View {
             begin()
         } else {
             completedModeStep = true
-            if (simulatedVPN || model.localConnection.status == .connected) && model.initialized && model.devices.isEmpty {
+            if model.initialized && model.devices.isEmpty {
                 showUnpairedSetup()
             } else {
                 // Recheck the tunnel if Settings interrupted the connection.

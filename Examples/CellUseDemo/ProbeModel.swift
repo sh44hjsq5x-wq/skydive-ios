@@ -43,6 +43,8 @@ final class ProbeModel {
     @ObservationIgnored private var connectivityCheck: Task<Void,Never>?
 
     func connectLocalVPN() async throws {
+        // Sideload build: no embedded tunnel; LocalDevVPN provides 10.7.0.1.
+        return
         if localConnection.status == .connected {
             try await localConnection.connect(displayName:"SkyPhone")
             return
